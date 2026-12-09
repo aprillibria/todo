@@ -1,0 +1,34 @@
+<Window x:Class="todo.HomeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Панель"
+        Height="420"
+        Width="640"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel Margin="10">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+            <Button DockPanel.Dock="Right" Content="Выйти" Width="80" Click="LogoutButton_Click" />
+            <TextBlock x:Name="TitleText" VerticalAlignment="Center" />
+        </DockPanel>
+
+        <TextBlock x:Name="UserWelcomeText" DockPanel.Dock="Top" Visibility="Collapsed" TextWrapping="Wrap" />
+
+        <StackPanel x:Name="AssignPanel" DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8" Visibility="Collapsed">
+            <TextBlock Text="Пользователь" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <ComboBox x:Name="UserCombo" Width="160" DisplayMemberPath="Login" />
+            <TextBlock Text="Роль" VerticalAlignment="Center" Margin="8,0,8,0" />
+            <ComboBox x:Name="RoleCombo" Width="150" />
+            <Button Content="Назначить" Width="90" Margin="8,0,0,0" Click="AssignButton_Click" />
+            <TextBlock x:Name="AssignError" Margin="8,0,0,0" VerticalAlignment="Center" Foreground="DarkRed" />
+        </StackPanel>
+
+        <DataGrid x:Name="UsersGrid" Visibility="Collapsed" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50" />
+                <DataGridTextColumn Header="Логин" Binding="{Binding Login}" Width="*" />
+                <DataGridTextColumn Header="Роль" Binding="{Binding RoleTitle}" Width="140" />
+                <DataGridTextColumn Header="Создан" Binding="{Binding CreatedAt, StringFormat=dd.MM.yyyy HH:mm}" Width="140" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>
